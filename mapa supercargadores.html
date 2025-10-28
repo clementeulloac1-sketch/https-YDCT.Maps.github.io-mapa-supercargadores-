@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    
+        <script>
+            L_NO_TOUCH = false;
+            L_DISABLE_3D = false;
+        </script>
+    
+    <style>html, body {width: 100%;height: 100%;margin: 0;padding: 0;}</style>
+    <style>#map {position:absolute;top:0;bottom:0;right:0;left:0;}</style>
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.6.0/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.2.0/css/bootstrap-theme.min.css"/>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_9ac0e3c025f79c9444a0b1593af847b9 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+            </style>
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_9ac0e3c025f79c9444a0b1593af847b9" ></div>
+        
+<script>
+// Added markers (same style as existing)
+const _targetMap = map_9ac0e3c025f79c9444a0b1593af847b9;
+const _byd_points = [{"name": "BYD Supercharger Manzanares (Ciudad Real)", "lat": 38.999, "lng": -3.37}, {"name": "BYD Supercharger Albacete", "lat": 38.994, "lng": -1.856}, {"name": "BYD Supercharger Jaén", "lat": 37.779, "lng": -3.789}, {"name": "BYD Supercharger Ariza (Monreal de Ariza)", "lat": 41.298, "lng": -2.096}];
+_byd_points.forEach((p, i) => {
+  const m = L.marker([p.lat, p.lng], {}).addTo(_targetMap);
+  const icon = L.AwesomeMarkers.icon({
+    icon: "bolt",
+    prefix: "fa",
+    markerColor: "red",
+    iconColor: "white",
+    extraClasses: "fa-rotate-0"
+  });
+  m.setIcon(icon);
+  const popup = L.popup({maxWidth: "100%"});
+  const html = document.createElement("div");
+  html.style.width = "100%";
+  html.style.height = "100%";
+  html.textContent = p.name;
+  popup.setContent(html);
+  m.bindPopup(popup);
+});
+</script>
+</body>
+<script>
+    
+    
+            var map_9ac0e3c025f79c9444a0b1593af847b9 = L.map(
+                "map_9ac0e3c025f79c9444a0b1593af847b9",
+                {
+                    center: [40.0, -3.5],
+                    crs: L.CRS.EPSG3857,
+                    zoom: 6,
+                    zoomControl: true,
+                    preferCanvas: false,
+                }
+            );
+
+// === BYD: nuevos marcadores añadidos por script ===
+(function() {
+  try {
+    var _map = map_9ac0e3c025f79c9444a0b1593af847b9;
+    var _points = [{"name": "BYD Supercharger Manzanares (Ciudad Real)", "lat": 38.999, "lng": -3.37}, {"name": "BYD Supercharger Albacete", "lat": 38.994, "lng": -1.856}, {"name": "BYD Supercharger Jaén", "lat": 37.779, "lng": -3.789}, {"name": "BYD Supercharger Ariza (Monreal de Ariza)", "lat": 41.298, "lng": -2.096}];
+    _points.forEach(function(p) {
+      var m = L.marker([p.lat, p.lng], {}).addTo(_map);
+      var icon = L.AwesomeMarkers.icon({
+        icon: "bolt",
+        prefix: "fa",
+        markerColor: "red",
+        iconColor: "white",
+        extraClasses: "fa-rotate-0"
+      });
+      m.setIcon(icon);
+      var popup = L.popup({maxWidth: "100%"});
+      var el = document.createElement("div");
+      el.style.width = "100%";
+      el.style.height = "100%";
+      el.textContent = p.name;
+      popup.setContent(el);
+      m.bindPopup(popup);
+    });
+  } catch(e) {
+    console.error("BYD injection error:", e);
+  }
+})();
+// === /BYD ===
+
+
+            
+
+        
+    
+            var tile_layer_90e8f2d604728fde39afc2847e9fa4cd = L.tileLayer(
+                "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {"attribution": "Data by \u0026copy; \u003ca href=\"http://openstreetmap.org\"\u003eOpenStreetMap\u003c/a\u003e, under \u003ca href=\"http://www.openstreetmap.org/copyright\"\u003eODbL\u003c/a\u003e.", "detectRetina": false, "maxNativeZoom": 18, "maxZoom": 18, "minZoom": 0, "noWrap": false, "opacity": 1, "subdomains": "abc", "tms": false}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var marker_81f2b5d573dd8f662bdba3f2454ae7ad = L.marker(
+                [41.95, 2.78],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_a15b881d044675ef481e3171fd26e7c9 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_81f2b5d573dd8f662bdba3f2454ae7ad.setIcon(icon_a15b881d044675ef481e3171fd26e7c9);
+        
+    
+        var popup_af16bd36f2baadca3f30793af6f1ddfc = L.popup({"maxWidth": "100%"});
+
+        
+            var html_512bb7e65339d1ec361aee12bc7a7848 = $(`<div id="html_512bb7e65339d1ec361aee12bc7a7848" style="width: 100.0%; height: 100.0%;">Girona Sur (BYD Supercharger)</div>`)[0];
+            popup_af16bd36f2baadca3f30793af6f1ddfc.setContent(html_512bb7e65339d1ec361aee12bc7a7848);
+        
+
+        marker_81f2b5d573dd8f662bdba3f2454ae7ad.bindPopup(popup_af16bd36f2baadca3f30793af6f1ddfc)
+        ;
+
+        
+    
+    
+            var marker_ea2b7ee4aa8edba2a30ce52bd91951c6 = L.marker(
+                [41.39, 2.17],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_16c83a4b541ed264933ae3fa32a1f9a7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_ea2b7ee4aa8edba2a30ce52bd91951c6.setIcon(icon_16c83a4b541ed264933ae3fa32a1f9a7);
+        
+    
+        var popup_c45165afbcb3cf63e4cbccf58f0b6b30 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_102ed889a23555e9ea2ce89468a355ba = $(`<div id="html_102ed889a23555e9ea2ce89468a355ba" style="width: 100.0%; height: 100.0%;">Barcelona (BYD Supercharger)</div>`)[0];
+            popup_c45165afbcb3cf63e4cbccf58f0b6b30.setContent(html_102ed889a23555e9ea2ce89468a355ba);
+        
+
+        marker_ea2b7ee4aa8edba2a30ce52bd91951c6.bindPopup(popup_c45165afbcb3cf63e4cbccf58f0b6b30)
+        ;
+
+        
+    
+    
+            var marker_303ab4ff72f544552ae78dbdebd0149f = L.marker(
+                [41.12, 1.25],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_1423a8e14af0170330c3d359c2e63a20 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_303ab4ff72f544552ae78dbdebd0149f.setIcon(icon_1423a8e14af0170330c3d359c2e63a20);
+        
+    
+        var popup_b9a1c37f241e043f1dca4ef9ddd16e77 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_7074d8c7bdcdd056ba87a877693545f4 = $(`<div id="html_7074d8c7bdcdd056ba87a877693545f4" style="width: 100.0%; height: 100.0%;">Tarragona (BYD Supercharger)</div>`)[0];
+            popup_b9a1c37f241e043f1dca4ef9ddd16e77.setContent(html_7074d8c7bdcdd056ba87a877693545f4);
+        
+
+        marker_303ab4ff72f544552ae78dbdebd0149f.bindPopup(popup_b9a1c37f241e043f1dca4ef9ddd16e77)
+        ;
+
+        
+    
+    
+            var marker_ebdef461826ecf73e59cfd300a12def0 = L.marker(
+                [39.98, -0.03],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_143f5596576900c5d6eace0517ef0058 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_ebdef461826ecf73e59cfd300a12def0.setIcon(icon_143f5596576900c5d6eace0517ef0058);
+        
+    
+        var popup_85c59daad619d20e66bfd8fb1293aecc = L.popup({"maxWidth": "100%"});
+
+        
+            var html_2647ce380a68dbd09be44d0de525b789 = $(`<div id="html_2647ce380a68dbd09be44d0de525b789" style="width: 100.0%; height: 100.0%;">Castellón (BYD Supercharger)</div>`)[0];
+            popup_85c59daad619d20e66bfd8fb1293aecc.setContent(html_2647ce380a68dbd09be44d0de525b789);
+        
+
+        marker_ebdef461826ecf73e59cfd300a12def0.bindPopup(popup_85c59daad619d20e66bfd8fb1293aecc)
+        ;
+
+        
+    
+    
+            var marker_65722d83fcdc12a41ff60d9181adf303 = L.marker(
+                [39.47, -0.38],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_c01893eb640f1a67456819f9eb7c0595 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_65722d83fcdc12a41ff60d9181adf303.setIcon(icon_c01893eb640f1a67456819f9eb7c0595);
+        
+    
+        var popup_d2140bec8bb29a4a3727bda1ce3912bf = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8aed1f3f6ee76ccbabdff52a181a229e = $(`<div id="html_8aed1f3f6ee76ccbabdff52a181a229e" style="width: 100.0%; height: 100.0%;">Valencia (BYD Supercharger)</div>`)[0];
+            popup_d2140bec8bb29a4a3727bda1ce3912bf.setContent(html_8aed1f3f6ee76ccbabdff52a181a229e);
+        
+
+        marker_65722d83fcdc12a41ff60d9181adf303.bindPopup(popup_d2140bec8bb29a4a3727bda1ce3912bf)
+        ;
+
+        
+    
+    
+            var marker_51673d0d63b076612be6953b4583b293 = L.marker(
+                [38.35, -0.49],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_f24bae3c6b9d4cae4a99be2cd218fcb7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_51673d0d63b076612be6953b4583b293.setIcon(icon_f24bae3c6b9d4cae4a99be2cd218fcb7);
+        
+    
+        var popup_ac860c65e5fb7324073c23a906bb4cd5 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_35056a9b6005ef9557e7cf4c22209a4d = $(`<div id="html_35056a9b6005ef9557e7cf4c22209a4d" style="width: 100.0%; height: 100.0%;">Alicante (BYD Supercharger)</div>`)[0];
+            popup_ac860c65e5fb7324073c23a906bb4cd5.setContent(html_35056a9b6005ef9557e7cf4c22209a4d);
+        
+
+        marker_51673d0d63b076612be6953b4583b293.bindPopup(popup_ac860c65e5fb7324073c23a906bb4cd5)
+        ;
+
+        
+    
+    
+            var marker_21a243525220f2d4798fa8f49c9daf81 = L.marker(
+                [36.84, -2.46],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_2aaf713fce8a30101bb11fbd19d09e4f = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_21a243525220f2d4798fa8f49c9daf81.setIcon(icon_2aaf713fce8a30101bb11fbd19d09e4f);
+        
+    
+        var popup_3b8a7363da43a2e012900f6cf2f5df83 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d16c9e041c13b8b7669866d295e95ae9 = $(`<div id="html_d16c9e041c13b8b7669866d295e95ae9" style="width: 100.0%; height: 100.0%;">Almería (BYD Supercharger)</div>`)[0];
+            popup_3b8a7363da43a2e012900f6cf2f5df83.setContent(html_d16c9e041c13b8b7669866d295e95ae9);
+        
+
+        marker_21a243525220f2d4798fa8f49c9daf81.bindPopup(popup_3b8a7363da43a2e012900f6cf2f5df83)
+        ;
+
+        
+    
+    
+            var marker_dcefb3277828401d111a1219838f67d2 = L.marker(
+                [36.72, -4.42],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_0629a814ac11ceb61e012cddf7941108 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_dcefb3277828401d111a1219838f67d2.setIcon(icon_0629a814ac11ceb61e012cddf7941108);
+        
+    
+        var popup_9809cb5936172b1f4f3acfff3e60b1b3 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_1e9238ffeebbb24aae948a8e1c001d39 = $(`<div id="html_1e9238ffeebbb24aae948a8e1c001d39" style="width: 100.0%; height: 100.0%;">Málaga (BYD Supercharger)</div>`)[0];
+            popup_9809cb5936172b1f4f3acfff3e60b1b3.setContent(html_1e9238ffeebbb24aae948a8e1c001d39);
+        
+
+        marker_dcefb3277828401d111a1219838f67d2.bindPopup(popup_9809cb5936172b1f4f3acfff3e60b1b3)
+        ;
+
+        
+    
+    
+            var marker_e1a3e7599ede252fda9110920acd63ae = L.marker(
+                [36.51, -4.88],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_4f70fa8e29f260ae960c5486ebbf10c5 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_e1a3e7599ede252fda9110920acd63ae.setIcon(icon_4f70fa8e29f260ae960c5486ebbf10c5);
+        
+    
+        var popup_01e4149bdcbf8a33f8e4fffa758e881e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_56e89611bc4af356af8432ad8867ac19 = $(`<div id="html_56e89611bc4af356af8432ad8867ac19" style="width: 100.0%; height: 100.0%;">Marbella (BYD Supercharger)</div>`)[0];
+            popup_01e4149bdcbf8a33f8e4fffa758e881e.setContent(html_56e89611bc4af356af8432ad8867ac19);
+        
+
+        marker_e1a3e7599ede252fda9110920acd63ae.bindPopup(popup_01e4149bdcbf8a33f8e4fffa758e881e)
+        ;
+
+        
+    
+    
+            var marker_cb4abdff866e6e4831e1f7af32eb102a = L.marker(
+                [36.13, -5.45],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_9a1eafa07b0d1c55aa5d2db9e822a2fd = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_cb4abdff866e6e4831e1f7af32eb102a.setIcon(icon_9a1eafa07b0d1c55aa5d2db9e822a2fd);
+        
+    
+        var popup_806df147bb644e18380f5fe1ffd03a89 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_efd987c373f3c130dec175b0a617d2da = $(`<div id="html_efd987c373f3c130dec175b0a617d2da" style="width: 100.0%; height: 100.0%;">Algeciras (BYD Supercharger)</div>`)[0];
+            popup_806df147bb644e18380f5fe1ffd03a89.setContent(html_efd987c373f3c130dec175b0a617d2da);
+        
+
+        marker_cb4abdff866e6e4831e1f7af32eb102a.bindPopup(popup_806df147bb644e18380f5fe1ffd03a89)
+        ;
+
+        
+    
+    
+            var marker_b07dff06fbbdae1e87e063485314abc2 = L.marker(
+                [40.42, -3.7],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_6a4dfc1d9199fe9cdb5b7e29850ee63e = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_b07dff06fbbdae1e87e063485314abc2.setIcon(icon_6a4dfc1d9199fe9cdb5b7e29850ee63e);
+        
+    
+        var popup_f631dafc0f7f6c25f6ee5bf456ede7e6 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_b3009e9268a21bce18ce1fd43a91f8a7 = $(`<div id="html_b3009e9268a21bce18ce1fd43a91f8a7" style="width: 100.0%; height: 100.0%;">Madrid (BYD Supercharger)</div>`)[0];
+            popup_f631dafc0f7f6c25f6ee5bf456ede7e6.setContent(html_b3009e9268a21bce18ce1fd43a91f8a7);
+        
+
+        marker_b07dff06fbbdae1e87e063485314abc2.bindPopup(popup_f631dafc0f7f6c25f6ee5bf456ede7e6)
+        ;
+
+        
+    
+    
+            var marker_f611b151e24c6759f7f66aec1255586d = L.marker(
+                [42.34, -3.7],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_6a31f2ded691b057a7eef8eb8eb1c7f0 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_f611b151e24c6759f7f66aec1255586d.setIcon(icon_6a31f2ded691b057a7eef8eb8eb1c7f0);
+        
+    
+        var popup_ad87af81e91241e74c1b1ba3b2e50d14 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_a6ccc32d4c903d6939666e429e857fea = $(`<div id="html_a6ccc32d4c903d6939666e429e857fea" style="width: 100.0%; height: 100.0%;">Burgos (BYD Supercharger)</div>`)[0];
+            popup_ad87af81e91241e74c1b1ba3b2e50d14.setContent(html_a6ccc32d4c903d6939666e429e857fea);
+        
+
+        marker_f611b151e24c6759f7f66aec1255586d.bindPopup(popup_ad87af81e91241e74c1b1ba3b2e50d14)
+        ;
+
+        
+    
+    
+            var marker_0488bd3a2a220212153ff57da0fc3fa6 = L.marker(
+                [42.85, -2.67],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_3f00e085e02c437279a53681eb37ff3b = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_0488bd3a2a220212153ff57da0fc3fa6.setIcon(icon_3f00e085e02c437279a53681eb37ff3b);
+        
+    
+        var popup_f7b0ee15a97e843972ad2ef2e1bcf81c = L.popup({"maxWidth": "100%"});
+
+        
+            var html_93b4542146e24a1519295c0b3fd653d1 = $(`<div id="html_93b4542146e24a1519295c0b3fd653d1" style="width: 100.0%; height: 100.0%;">Vitoria (BYD Supercharger)</div>`)[0];
+            popup_f7b0ee15a97e843972ad2ef2e1bcf81c.setContent(html_93b4542146e24a1519295c0b3fd653d1);
+        
+
+        marker_0488bd3a2a220212153ff57da0fc3fa6.bindPopup(popup_f7b0ee15a97e843972ad2ef2e1bcf81c)
+        ;
+
+        
+    
+    
+            var marker_3b58a845e10551e466206ea14c55a0ed = L.marker(
+                [41.65, -0.88],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_97de71ed468be4fc3a1b7f545403aa79 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_3b58a845e10551e466206ea14c55a0ed.setIcon(icon_97de71ed468be4fc3a1b7f545403aa79);
+        
+    
+        var popup_0d5c1a710f2dce0d1875c1dec17833c0 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_0c373007d35c05e26da71f7500c1b6b8 = $(`<div id="html_0c373007d35c05e26da71f7500c1b6b8" style="width: 100.0%; height: 100.0%;">Zaragoza (BYD Supercharger)</div>`)[0];
+            popup_0d5c1a710f2dce0d1875c1dec17833c0.setContent(html_0c373007d35c05e26da71f7500c1b6b8);
+        
+
+        marker_3b58a845e10551e466206ea14c55a0ed.bindPopup(popup_0d5c1a710f2dce0d1875c1dec17833c0)
+        ;
+
+        
+    
+    
+            var marker_cacb3b0dfff20c297052a49051429388 = L.marker(
+                [41.62, 0.62],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_1a5f62521d9d850d276fe684da5eb5c9 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_cacb3b0dfff20c297052a49051429388.setIcon(icon_1a5f62521d9d850d276fe684da5eb5c9);
+        
+    
+        var popup_0ce546bba6c75b675745b179f3d5f5e8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d002bda3dd3e9f7c3479556670f913e8 = $(`<div id="html_d002bda3dd3e9f7c3479556670f913e8" style="width: 100.0%; height: 100.0%;">Lleida (BYD Supercharger)</div>`)[0];
+            popup_0ce546bba6c75b675745b179f3d5f5e8.setContent(html_d002bda3dd3e9f7c3479556670f913e8);
+        
+
+        marker_cacb3b0dfff20c297052a49051429388.bindPopup(popup_0ce546bba6c75b675745b179f3d5f5e8)
+        ;
+
+        
+    
+    
+            var marker_b7d791d3a95ba7915d0fb334aacc12cb = L.marker(
+                [39.48, -1.1],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_294c2973b26b0a63751f5bf4888910c2 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_b7d791d3a95ba7915d0fb334aacc12cb.setIcon(icon_294c2973b26b0a63751f5bf4888910c2);
+        
+    
+        var popup_17f531ea7b1a9917c9b6ef260b739d26 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_46c5df4bccf86661ebc908e2c9899f7a = $(`<div id="html_46c5df4bccf86661ebc908e2c9899f7a" style="width: 100.0%; height: 100.0%;">Requena (BYD Supercharger)</div>`)[0];
+            popup_17f531ea7b1a9917c9b6ef260b739d26.setContent(html_46c5df4bccf86661ebc908e2c9899f7a);
+        
+
+        marker_b7d791d3a95ba7915d0fb334aacc12cb.bindPopup(popup_17f531ea7b1a9917c9b6ef260b739d26)
+        ;
+
+        
+    
+    
+            var marker_75733779c78df72fa657bf9e81e0db0b = L.marker(
+                [37.88, -4.77],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_da187086129fc9ac26056b25600c0a4c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_75733779c78df72fa657bf9e81e0db0b.setIcon(icon_da187086129fc9ac26056b25600c0a4c);
+        
+    
+        var popup_4010384ffafd7614c3c515cde43c8a61 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c7734f537a848eeed5947f19a89248c6 = $(`<div id="html_c7734f537a848eeed5947f19a89248c6" style="width: 100.0%; height: 100.0%;">Córdoba (BYD Supercharger)</div>`)[0];
+            popup_4010384ffafd7614c3c515cde43c8a61.setContent(html_c7734f537a848eeed5947f19a89248c6);
+        
+
+        marker_75733779c78df72fa657bf9e81e0db0b.bindPopup(popup_4010384ffafd7614c3c515cde43c8a61)
+        ;
+
+        
+    
+    
+            var marker_fa5b2de516f75fe6acdb1598c69dd2b5 = L.marker(
+                [37.39, -5.99],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_652939cdcb95620354d2104a35680af7 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_fa5b2de516f75fe6acdb1598c69dd2b5.setIcon(icon_652939cdcb95620354d2104a35680af7);
+        
+    
+        var popup_7953fd434161d243a9be024086c2fcae = L.popup({"maxWidth": "100%"});
+
+        
+            var html_dab3c5a9c8c558c715366ac44be44194 = $(`<div id="html_dab3c5a9c8c558c715366ac44be44194" style="width: 100.0%; height: 100.0%;">Sevilla (BYD Supercharger)</div>`)[0];
+            popup_7953fd434161d243a9be024086c2fcae.setContent(html_dab3c5a9c8c558c715366ac44be44194);
+        
+
+        marker_fa5b2de516f75fe6acdb1598c69dd2b5.bindPopup(popup_7953fd434161d243a9be024086c2fcae)
+        ;
+
+        
+    
+    
+            var marker_b6d1c85f7404b89eb766969bd6284f64 = L.marker(
+                [36.53, -6.29],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_14d1202878cb86e9c1fc3da735eaf685 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_b6d1c85f7404b89eb766969bd6284f64.setIcon(icon_14d1202878cb86e9c1fc3da735eaf685);
+        
+    
+        var popup_d8d4d41a25fcdd78bd28671a2ce8e5f4 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_58d41b5c913eec22e7f72447dbc5150e = $(`<div id="html_58d41b5c913eec22e7f72447dbc5150e" style="width: 100.0%; height: 100.0%;">Cádiz (BYD Supercharger)</div>`)[0];
+            popup_d8d4d41a25fcdd78bd28671a2ce8e5f4.setContent(html_58d41b5c913eec22e7f72447dbc5150e);
+        
+
+        marker_b6d1c85f7404b89eb766969bd6284f64.bindPopup(popup_d8d4d41a25fcdd78bd28671a2ce8e5f4)
+        ;
+
+        
+    
+    
+            var marker_c25c01f1202884177fc6c8ce55e70d61 = L.marker(
+                [39.96, -4.83],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_f4cbd4268eb300d39b635b04f7861442 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_c25c01f1202884177fc6c8ce55e70d61.setIcon(icon_f4cbd4268eb300d39b635b04f7861442);
+        
+    
+        var popup_b0a4377aba3fb26d8340173f7f35cf56 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_244ac1d21baada7951b59c57d188af99 = $(`<div id="html_244ac1d21baada7951b59c57d188af99" style="width: 100.0%; height: 100.0%;">Talavera (BYD Supercharger)</div>`)[0];
+            popup_b0a4377aba3fb26d8340173f7f35cf56.setContent(html_244ac1d21baada7951b59c57d188af99);
+        
+
+        marker_c25c01f1202884177fc6c8ce55e70d61.bindPopup(popup_b0a4377aba3fb26d8340173f7f35cf56)
+        ;
+
+        
+    
+    
+            var marker_341b70bb0a7524fb8964149bb05e5f6d = L.marker(
+                [38.91, -6.34],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_ff88e222efa510bae8329b6b2c7ece09 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_341b70bb0a7524fb8964149bb05e5f6d.setIcon(icon_ff88e222efa510bae8329b6b2c7ece09);
+        
+    
+        var popup_de3cf4f009f3b36601957aa1b7de6221 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_c34066328af4013ba0b66e182bc04bd8 = $(`<div id="html_c34066328af4013ba0b66e182bc04bd8" style="width: 100.0%; height: 100.0%;">Mérida (BYD Supercharger)</div>`)[0];
+            popup_de3cf4f009f3b36601957aa1b7de6221.setContent(html_c34066328af4013ba0b66e182bc04bd8);
+        
+
+        marker_341b70bb0a7524fb8964149bb05e5f6d.bindPopup(popup_de3cf4f009f3b36601957aa1b7de6221)
+        ;
+
+        
+    
+    
+            var marker_6a0ad88d56359a6ab0517617a6953fc9 = L.marker(
+                [41.65, -4.72],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_db4e7f06c93bfdddfe9d21e9d8bec792 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_6a0ad88d56359a6ab0517617a6953fc9.setIcon(icon_db4e7f06c93bfdddfe9d21e9d8bec792);
+        
+    
+        var popup_9b537b23bbc275b0ea376e26864de28f = L.popup({"maxWidth": "100%"});
+
+        
+            var html_b118bcb5d3a56c06ffe0664856c0675a = $(`<div id="html_b118bcb5d3a56c06ffe0664856c0675a" style="width: 100.0%; height: 100.0%;">Valladolid (BYD Supercharger)</div>`)[0];
+            popup_9b537b23bbc275b0ea376e26864de28f.setContent(html_b118bcb5d3a56c06ffe0664856c0675a);
+        
+
+        marker_6a0ad88d56359a6ab0517617a6953fc9.bindPopup(popup_9b537b23bbc275b0ea376e26864de28f)
+        ;
+
+        
+    
+    
+            var marker_a3ae409bd7810abc5880fadfe539e543 = L.marker(
+                [43.36, -8.41],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_63aff0be0dc4dd3b2f40c028c7901f66 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_a3ae409bd7810abc5880fadfe539e543.setIcon(icon_63aff0be0dc4dd3b2f40c028c7901f66);
+        
+    
+        var popup_8465fbd6f530afcd2ef2a4d5067691d5 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_fe4c8e6c204e28c3cd849867acb15b41 = $(`<div id="html_fe4c8e6c204e28c3cd849867acb15b41" style="width: 100.0%; height: 100.0%;">A Coruña (BYD Supercharger)</div>`)[0];
+            popup_8465fbd6f530afcd2ef2a4d5067691d5.setContent(html_fe4c8e6c204e28c3cd849867acb15b41);
+        
+
+        marker_a3ae409bd7810abc5880fadfe539e543.bindPopup(popup_8465fbd6f530afcd2ef2a4d5067691d5)
+        ;
+
+        
+    
+    
+            var marker_090231e33496b98dfbd4b4265c80fd57 = L.marker(
+                [43.01, -7.56],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_87506ebe09d47abf32267663b9498726 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_090231e33496b98dfbd4b4265c80fd57.setIcon(icon_87506ebe09d47abf32267663b9498726);
+        
+    
+        var popup_894fddd0ec9882cecd2e6bae4e98e986 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3a0a8cdee4d410ac9f239248035de4bb = $(`<div id="html_3a0a8cdee4d410ac9f239248035de4bb" style="width: 100.0%; height: 100.0%;">Lugo (BYD Supercharger)</div>`)[0];
+            popup_894fddd0ec9882cecd2e6bae4e98e986.setContent(html_3a0a8cdee4d410ac9f239248035de4bb);
+        
+
+        marker_090231e33496b98dfbd4b4265c80fd57.bindPopup(popup_894fddd0ec9882cecd2e6bae4e98e986)
+        ;
+
+        
+    
+    
+            var marker_584b6ca15a07f82fb3787797beb17551 = L.marker(
+                [42.6, -5.57],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_044148cf7b6a5808345a44ccf8fd7bbd = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_584b6ca15a07f82fb3787797beb17551.setIcon(icon_044148cf7b6a5808345a44ccf8fd7bbd);
+        
+    
+        var popup_6fd8ebe23726b661538ae93a6fade3ca = L.popup({"maxWidth": "100%"});
+
+        
+            var html_534d2eb1700bfed0078a1f7aa1660758 = $(`<div id="html_534d2eb1700bfed0078a1f7aa1660758" style="width: 100.0%; height: 100.0%;">León (BYD Supercharger)</div>`)[0];
+            popup_6fd8ebe23726b661538ae93a6fade3ca.setContent(html_534d2eb1700bfed0078a1f7aa1660758);
+        
+
+        marker_584b6ca15a07f82fb3787797beb17551.bindPopup(popup_6fd8ebe23726b661538ae93a6fade3ca)
+        ;
+
+        
+    
+    
+            var marker_fcd2c56fe6b81dce4143d7cf52b3c882 = L.marker(
+                [40.97, -5.66],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_05d450d5bda70b33781bc08f4f0e5ccc = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_fcd2c56fe6b81dce4143d7cf52b3c882.setIcon(icon_05d450d5bda70b33781bc08f4f0e5ccc);
+        
+    
+        var popup_187e7245caa6d052be6d1154d3224379 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3f654e80474a0c69816329c028a181ea = $(`<div id="html_3f654e80474a0c69816329c028a181ea" style="width: 100.0%; height: 100.0%;">Salamanca (BYD Supercharger)</div>`)[0];
+            popup_187e7245caa6d052be6d1154d3224379.setContent(html_3f654e80474a0c69816329c028a181ea);
+        
+
+        marker_fcd2c56fe6b81dce4143d7cf52b3c882.bindPopup(popup_187e7245caa6d052be6d1154d3224379)
+        ;
+
+        
+    
+    
+            var marker_f4528625ea6173cbb066869325dc112c = L.marker(
+                [39.48, -6.37],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_3fef48b4357c4200b529145f759a5a10 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_f4528625ea6173cbb066869325dc112c.setIcon(icon_3fef48b4357c4200b529145f759a5a10);
+        
+    
+        var popup_f8ffc44cc9c1df3e8b2e0ab6a77fb1a8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_3bd0c8d808ac5eb1ed31c9c9fe737b4e = $(`<div id="html_3bd0c8d808ac5eb1ed31c9c9fe737b4e" style="width: 100.0%; height: 100.0%;">Cáceres (BYD Supercharger)</div>`)[0];
+            popup_f8ffc44cc9c1df3e8b2e0ab6a77fb1a8.setContent(html_3bd0c8d808ac5eb1ed31c9c9fe737b4e);
+        
+
+        marker_f4528625ea6173cbb066869325dc112c.bindPopup(popup_f8ffc44cc9c1df3e8b2e0ab6a77fb1a8)
+        ;
+
+        
+    
+    
+            var marker_eb61c59fccdbbfa7fb8f23bc841821ee = L.marker(
+                [37.38, -6.0],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_511549a3a859916f61b6e422dd65d368 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_eb61c59fccdbbfa7fb8f23bc841821ee.setIcon(icon_511549a3a859916f61b6e422dd65d368);
+        
+    
+        var popup_053797e8898705dd17c199679687c5d8 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_8f93b6d31c593fbefcb2efe447aa8a56 = $(`<div id="html_8f93b6d31c593fbefcb2efe447aa8a56" style="width: 100.0%; height: 100.0%;">Sevilla-RP (BYD Supercharger)</div>`)[0];
+            popup_053797e8898705dd17c199679687c5d8.setContent(html_8f93b6d31c593fbefcb2efe447aa8a56);
+        
+
+        marker_eb61c59fccdbbfa7fb8f23bc841821ee.bindPopup(popup_053797e8898705dd17c199679687c5d8)
+        ;
+
+        
+    
+    
+            var marker_b752c6b35181f9c5afb60af5e436bf67 = L.marker(
+                [43.26, -2.93],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_288587c5b0f6e4d5736e59e37cd9350d = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_b752c6b35181f9c5afb60af5e436bf67.setIcon(icon_288587c5b0f6e4d5736e59e37cd9350d);
+        
+    
+        var popup_9ed9e788c70beefb297e50c3eb2f6fed = L.popup({"maxWidth": "100%"});
+
+        
+            var html_d1497cf41c1a5d5df4f2135539c36e8f = $(`<div id="html_d1497cf41c1a5d5df4f2135539c36e8f" style="width: 100.0%; height: 100.0%;">Bilbao (BYD Supercharger)</div>`)[0];
+            popup_9ed9e788c70beefb297e50c3eb2f6fed.setContent(html_d1497cf41c1a5d5df4f2135539c36e8f);
+        
+
+        marker_b752c6b35181f9c5afb60af5e436bf67.bindPopup(popup_9ed9e788c70beefb297e50c3eb2f6fed)
+        ;
+
+        
+    
+    
+            var marker_e06123d4e9b9ced71324e7f8d8d94820 = L.marker(
+                [43.46, -3.8],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_0a06606a9d20de07e6e63410ea186815 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_e06123d4e9b9ced71324e7f8d8d94820.setIcon(icon_0a06606a9d20de07e6e63410ea186815);
+        
+    
+        var popup_224110fa07c8589c7418fa2e5ad2ad5e = L.popup({"maxWidth": "100%"});
+
+        
+            var html_7d9ec478f74f418cc93ae9550096d89d = $(`<div id="html_7d9ec478f74f418cc93ae9550096d89d" style="width: 100.0%; height: 100.0%;">Santander (BYD Supercharger)</div>`)[0];
+            popup_224110fa07c8589c7418fa2e5ad2ad5e.setContent(html_7d9ec478f74f418cc93ae9550096d89d);
+        
+
+        marker_e06123d4e9b9ced71324e7f8d8d94820.bindPopup(popup_224110fa07c8589c7418fa2e5ad2ad5e)
+        ;
+
+        
+    
+    
+            var marker_886ab5470ac39b5d04b30670d857b7ac = L.marker(
+                [43.54, -5.65],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_d26e0ae6a0d6f16fef12237657a89f94 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_886ab5470ac39b5d04b30670d857b7ac.setIcon(icon_d26e0ae6a0d6f16fef12237657a89f94);
+        
+    
+        var popup_5ea5fa72b180d9acfea5dff0c005e998 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_524bce22a196736b415efa8f678940b4 = $(`<div id="html_524bce22a196736b415efa8f678940b4" style="width: 100.0%; height: 100.0%;">Gijón (BYD Supercharger)</div>`)[0];
+            popup_5ea5fa72b180d9acfea5dff0c005e998.setContent(html_524bce22a196736b415efa8f678940b4);
+        
+
+        marker_886ab5470ac39b5d04b30670d857b7ac.bindPopup(popup_5ea5fa72b180d9acfea5dff0c005e998)
+        ;
+
+        
+    
+    
+            var marker_53237bddfd2ead7acd6f7ff5c7bca866 = L.marker(
+                [42.24, -8.72],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_d04dc0f7fc55314e57b26add7b872d4c = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_53237bddfd2ead7acd6f7ff5c7bca866.setIcon(icon_d04dc0f7fc55314e57b26add7b872d4c);
+        
+    
+        var popup_14eede238f57ea56f9303a84fefaf688 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_f58ed318b5fb6dfc465680d94419e258 = $(`<div id="html_f58ed318b5fb6dfc465680d94419e258" style="width: 100.0%; height: 100.0%;">Vigo (BYD Supercharger)</div>`)[0];
+            popup_14eede238f57ea56f9303a84fefaf688.setContent(html_f58ed318b5fb6dfc465680d94419e258);
+        
+
+        marker_53237bddfd2ead7acd6f7ff5c7bca866.bindPopup(popup_14eede238f57ea56f9303a84fefaf688)
+        ;
+
+        
+    
+    
+            var marker_0b12b454662e8daefcd4db79544eacac = L.marker(
+                [40.34, -1.11],
+                {}
+            ).addTo(map_9ac0e3c025f79c9444a0b1593af847b9);
+        
+    
+            var icon_318daa82e6b0c2d2bfb2b5c0c91e7b34 = L.AwesomeMarkers.icon(
+                {"extraClasses": "fa-rotate-0", "icon": "bolt", "iconColor": "white", "markerColor": "red", "prefix": "fa"}
+            );
+            marker_0b12b454662e8daefcd4db79544eacac.setIcon(icon_318daa82e6b0c2d2bfb2b5c0c91e7b34);
+        
+    
+        var popup_eb1fb90c915c969030c40a40d4fc5e13 = L.popup({"maxWidth": "100%"});
+
+        
+            var html_4e4269825a9982a33b8dc0cc4074de8d = $(`<div id="html_4e4269825a9982a33b8dc0cc4074de8d" style="width: 100.0%; height: 100.0%;">Teruel (BYD Supercharger)</div>`)[0];
+            popup_eb1fb90c915c969030c40a40d4fc5e13.setContent(html_4e4269825a9982a33b8dc0cc4074de8d);
+        
+
+        marker_0b12b454662e8daefcd4db79544eacac.bindPopup(popup_eb1fb90c915c969030c40a40d4fc5e13)
+        ;
+
+        
+    
+</script>
+</html>
